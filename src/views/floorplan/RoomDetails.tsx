@@ -1,5 +1,6 @@
 import { Focus } from 'lucide-react'
 import { getLayout } from '../../data/layout/layouts'
+import { adjacentRooms, nearbyRooms } from '../../data/layout/spatial'
 import { repository } from '../../data/repository'
 import { CATEGORY_GROUP, CATEGORY_LABEL, ROOM_TYPE_LABEL } from '../../domain/meta'
 import { matchesFilters, roomStatus } from '../../domain/insights'
@@ -9,6 +10,40 @@ import { useAppStore } from '../../store/appStore'
 import { CategoryIcon } from '../../ui/common/icons'
 import { RoomStatusBadge, StatusBadge } from '../../ui/common/Status'
 import styles from './Inspector.module.css'
+
+/**
+ * After a pick in 3D, offers the rooms closest to the pick point so a mis-tap
+ * is corrected in one tap; otherwise lists the rooms that share a wall.
+ */
+function NearbyRooms({ room }: { room: Room }) {
+  const pickPoint = useAppStore((s) => s.pickPoint)
+  const selectRoom = useAppStore((s) => s.selectRoom)
+  const setHover = useAppStore((s) => s.setHover)
+  const rooms = pickPoint ? nearbyRooms(room.floorId, pickPoint, room.id, 4) : adjacentRooms(room.floorId, room.id, 5)
+  if (rooms.length === 0) return null
+  return (
+    <div className={styles.nearby}>
+      <span className={styles.nearbyLabel}>{pickPoint ? 'Not the right room?' : 'Adjacent rooms'}</span>
+      <div className={styles.nearbyList}>
+        {rooms.map((r) => (
+          <button
+            key={r.id}
+            className="chip"
+            onClick={() => {
+              setHover(null)
+              selectRoom(r.id, { point: pickPoint })
+            }}
+            onMouseEnter={() => setHover({ kind: 'room', id: r.id })}
+            onMouseLeave={() => setHover(null)}
+          >
+            {r.name}
+            {r.deviceIds.length > 0 && <span className="mono">{r.deviceIds.length}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function RoomDetails({ room }: { room: Room }) {
   const filters = useAppStore((s) => s.filters)
@@ -40,6 +75,8 @@ export function RoomDetails({ room }: { room: Room }) {
         </div>
         <p className={styles.description}>{room.description}</p>
       </header>
+
+      <NearbyRooms room={room} />
 
       <ul className={styles.kpis}>
         {kpis.map((k) => (

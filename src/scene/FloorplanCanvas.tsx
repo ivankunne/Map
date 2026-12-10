@@ -11,6 +11,7 @@ import { BuildingShell } from './BuildingShell'
 import { CameraRig } from './CameraRig'
 import { EquipmentLayer, type Mounted } from './equipment/EquipmentLayer'
 import { MaterialsProvider } from './materials'
+import { PickSurface } from './PickSurface'
 import { useScenePalette, type ScenePalette } from './palette'
 import { RoomFloors, type RoomInfo } from './RoomFloors'
 import { LabelProjector } from './LabelProjector'
@@ -147,8 +148,10 @@ export default function FloorplanCanvas() {
         <Lights layout={layout} palette={palette} />
         <CameraRig layout={layout} />
         <LabelProjector />
-        <BuildingShell layout={layout} palette={palette} />
-        <FloorContents key={floorId} floorId={floorId} layout={layout} palette={palette} />
+        <PickSurface floorId={floorId}>
+          <BuildingShell layout={layout} palette={palette} />
+          <FloorContents key={floorId} floorId={floorId} layout={layout} palette={palette} />
+        </PickSurface>
         {showPlan && (
           <Suspense fallback={null}>
             <PlanOverlay layout={layout} />

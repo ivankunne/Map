@@ -44,7 +44,7 @@ export function Legend() {
           Device offline
         </li>
       </ul>
-      <p className={styles.hint}>Click to inspect · Double-click to zoom · Drag to orbit · Right-drag to pan</p>
+      <p className={styles.hint}>Click a room or its label · ← → next room · Double-click to zoom · Zoom in to pick devices</p>
     </div>
   )
 }

@@ -110,6 +110,9 @@
   --sidebar-width: 14.5rem;
   --sidebar-width-collapsed: 4rem;
   --inspector-width: 27rem;
+  --navigator-width: 18rem;
+  --sheet-peek: 46%;
+  --sheet-full: 88%;
   --search-width: 26rem;
   --menu-width: 17rem;
   --container-max: 90rem;
@@ -228,6 +231,14 @@
   --scene-shelf: #b3bac4;
   --scene-ap: #f4f5f7;
   --scene-ghost: #b8bec7;
+}
+
+/* Touch devices: larger hit targets (WCAG 2.5.8 / platform guidance ~44 px). */
+@media (pointer: coarse) {
+  :root {
+    --size-control: 2.75rem;
+    --size-control-sm: 2.25rem;
+  }
 }
 
 /* Dark theme — token swap only. Applied for an explicit choice or the OS preference. */

@@ -64,18 +64,23 @@ interface DeviceNodeProps {
   matches: boolean
 }
 
+const stop = (e: ThreeEvent<PointerEvent>) => e.stopPropagation()
+
 const DeviceNode = memo(function DeviceNode({ device, position, scaleZ, context, matches }: DeviceNodeProps) {
   const hovered = useAppStore((s) => s.hover?.kind === 'device' && s.hover.id === device.id)
   const selected = useAppStore((s) => s.selectedDeviceId === device.id)
   const setHover = useAppStore((s) => s.setHover)
   const selectDevice = useAppStore((s) => s.selectDevice)
 
+  const deviceDetail = useAppStore((s) => s.deviceDetail)
+
   const state: VisualState = selected ? 'selected' : hovered ? 'hover' : matches ? 'normal' : 'ghost'
-  const interactive = matches || selected
+  // At overview zoom devices are a few pixels wide: let clicks fall through to the room instead.
+  const interactive = selected || (matches && deviceDetail)
 
   const onOver = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
-    setHover({ kind: 'device', id: device.id })
+    if (e.pointerType !== 'touch') setHover({ kind: 'device', id: device.id })
   }
   const onOut = () => {
     if (useAppStore.getState().hover?.id === device.id) setHover(null)
@@ -95,7 +100,7 @@ const DeviceNode = memo(function DeviceNode({ device, position, scaleZ, context,
       position={position}
       scale={scaleZ ? [1, 1, scaleZ] : undefined}
       name={`device:${device.id}`}
-      {...(interactive ? { onPointerOver: onOver, onPointerOut: onOut, onClick, onDoubleClick } : {})}
+      {...(interactive ? { onPointerOver: onOver, onPointerMove: stop, onPointerOut: onOut, onClick, onDoubleClick } : {})}
     >
       <DeviceModel category={device.category} status={device.status} spare={device.lifecycle === 'spare'} context={context} state={state} />
     </group>

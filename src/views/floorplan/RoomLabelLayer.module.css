@@ -10,6 +10,9 @@
   position: absolute;
   top: 0;
   left: 0;
+  margin: 0;
+  pointer-events: auto;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -50,8 +53,10 @@
   font-size: var(--text-2xs);
 }
 
+.label:hover,
 .label[data-hovered] {
-  border-color: var(--color-brand-soft-border);
+  border-color: var(--color-brand);
+  color: var(--color-brand-text);
 }
 
 .label[data-selected] {

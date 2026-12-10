@@ -31,6 +31,18 @@ npm run extract:walls
 
 Floors 1 and 2 reuse the 3rd-floor geometry, because only one sheet was supplied. The UI says so on those floors. Adding a floor's own drawing means adding a layout file and pointing that floor's `layoutId` at it.
 
+## Navigating many rooms
+
+The UI is built for floors with many small rooms and for touch screens:
+
+- **Forgiving picking** (`src/scene/PickSurface.tsx`). Every hit on a wall, desk or floor resolves to the room under that ground point, so there are no dead zones. A click in an empty room (corridor, stair core, washroom) snaps to an equipped room within 0.5 m (mouse) or 1.1 m (touch). Hover uses the same rule, so the highlight always shows what a click will select.
+- **Devices are pickable only when zoomed in**, so tiny monitors at overview zoom don't steal room clicks.
+- **Clickable room labels**, which stay readable through collision culling.
+- **"Not the right room?"**: after a 3D pick, the panel lists the rooms closest to the pick point, so a mis-tap takes one tap to fix. Otherwise it lists adjacent rooms.
+- **Room list** (Rooms button): searchable and grouped by zone. Hovering a row highlights the room in 3D; zone headers frame the whole zone.
+- **Previous / next room** buttons, or the ← → keys, step through equipped rooms. Global search finds rooms as well as devices.
+- **Mobile**: compact stats and a single swipeable filter row. Top-down view by default. One finger pans, two fingers pinch-zoom and rotate. Room details open as a bottom sheet at peek height (tap or swipe the handle to expand), with the camera lifting the room above the sheet. Touch targets are 44 px on coarse pointers.
+
 ## Architecture
 
 ```

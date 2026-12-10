@@ -88,3 +88,13 @@ export function mostInteriorPoint(points: Vec2[], step = 0.25): Vec2 {
   }
   return best
 }
+
+/** Distance from a point to a polygon: 0 inside, otherwise distance to the nearest edge. */
+export function distanceToPolygon(point: Vec2, points: Vec2[]): number {
+  if (pointInPolygon(point, points)) return 0
+  let min = Infinity
+  for (let i = 0; i < points.length; i++) {
+    min = Math.min(min, distanceToSegment(point, points[i], points[(i + 1) % points.length]))
+  }
+  return min
+}

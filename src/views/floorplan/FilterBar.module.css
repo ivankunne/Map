@@ -113,3 +113,36 @@
     margin-left: 0;
   }
 }
+
+/* --bp-sm: one swipeable row of filters; menus escape the scroller. */
+@media (max-width: 40rem) {
+  .bar {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * var(--space-2));
+    padding: 0 var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bar > *,
+  .statuses {
+    flex: none;
+  }
+
+  .statuses {
+    flex-wrap: nowrap;
+  }
+
+  .result {
+    width: auto;
+    padding-right: var(--space-2);
+  }
+
+  .popover :global(.menu) {
+    position: fixed;
+    top: auto;
+    right: var(--space-2);
+    left: var(--space-2);
+    max-height: 60dvh;
+  }
+}

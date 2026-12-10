@@ -8,7 +8,7 @@
 import { create } from 'zustand'
 import { repository } from '../data/repository'
 import { EMPTY_FILTERS, type DeviceFilters } from '../domain/insights'
-import type { DeviceCategory, DeviceStatus } from '../domain/types'
+import type { DeviceCategory, DeviceStatus, Vec2 } from '../domain/types'
 
 export type ViewId = 'overview' | 'floorplan' | 'devices' | 'servers' | 'network' | 'locations' | 'maintenance' | 'settings'
 export type CameraPreset = 'iso' | 'top'
@@ -23,6 +23,7 @@ export type CameraRequest =
   | { kind: 'preset'; preset: CameraPreset }
   | { kind: 'focus-room'; roomId: string }
   | { kind: 'focus-device'; deviceId: string }
+  | { kind: 'focus-zone'; floorId: string; unit: string }
   | { kind: 'zoom'; direction: 1 | -1 }
 
 interface AppState {
@@ -31,7 +32,12 @@ interface AppState {
   floorId: string
   selectedRoomId: string | null
   selectedDeviceId: string | null
+  /** Ground point of the last pick in the 3D view; drives "nearby rooms" suggestions. */
+  pickPoint: Vec2 | null
   inspectorOpen: boolean
+  navigatorOpen: boolean
+  /** True when zoomed in far enough for individual devices to be pickable. */
+  deviceDetail: boolean
   hover: HoverTarget
   filters: DeviceFilters
   cameraPreset: CameraPreset
@@ -45,11 +51,13 @@ interface AppState {
   setView(view: ViewId): void
   setBuilding(buildingId: string): void
   setFloor(floorId: string): void
-  selectRoom(roomId: string, options?: { focus?: boolean }): void
+  selectRoom(roomId: string, options?: { focus?: boolean; point?: Vec2 | null; navigate?: boolean }): void
   selectDevice(deviceId: string, options?: { focus?: boolean; navigate?: boolean }): void
   showRoomOfSelection(): void
   closeInspector(): void
   reopenInspector(): void
+  setNavigatorOpen(open: boolean): void
+  setDeviceDetail(detail: boolean): void
   setHover(target: HoverTarget): void
   toggleCategory(category: DeviceCategory): void
   setCategories(categories: DeviceCategory[]): void
@@ -84,16 +92,23 @@ const defaultFloor = repository.floors(defaultBuilding.id)[0]
 
 let nonce = 0
 
+/** Wide screens start with the room list open; narrow screens start top-down, which is easier to tap. */
+const wide = typeof window !== 'undefined' && window.matchMedia('(min-width: 80rem)').matches
+const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 48rem)').matches
+
 export const useAppStore = create<AppState>()((set, get) => ({
   view: 'floorplan',
   buildingId: defaultBuilding.id,
   floorId: defaultFloor.id,
   selectedRoomId: null,
   selectedDeviceId: null,
+  pickPoint: null,
   inspectorOpen: false,
+  navigatorOpen: wide,
+  deviceDetail: false,
   hover: null,
   filters: EMPTY_FILTERS,
-  cameraPreset: 'iso',
+  cameraPreset: narrow ? 'top' : 'iso',
   wallsMode: 'cutaway',
   showLabels: true,
   showPlan: false,
@@ -113,14 +128,22 @@ export const useAppStore = create<AppState>()((set, get) => ({
 
   setFloor: (floorId) => {
     if (floorId === get().floorId) return
-    set({ floorId, selectedRoomId: null, selectedDeviceId: null, inspectorOpen: false, hover: null, filters: { ...get().filters, roomId: null } })
+    set({ floorId, selectedRoomId: null, selectedDeviceId: null, pickPoint: null, inspectorOpen: false, hover: null, filters: { ...get().filters, roomId: null } })
   },
 
   selectRoom: (roomId, options) => {
     const room = repository.room(roomId)
     if (!room) return
+    const floor = repository.floor(room.floorId)!
+    if (floor.buildingId !== get().buildingId) set({ buildingId: floor.buildingId })
     if (room.floorId !== get().floorId) get().setFloor(room.floorId)
-    set({ selectedRoomId: roomId, selectedDeviceId: null, inspectorOpen: true })
+    set({
+      selectedRoomId: roomId,
+      selectedDeviceId: null,
+      inspectorOpen: true,
+      pickPoint: options?.point ?? null,
+      ...(options?.navigate ? { view: 'floorplan' as const } : {}),
+    })
     if (options?.focus) get().requestCamera({ kind: 'focus-room', roomId })
   },
 
@@ -140,6 +163,7 @@ export const useAppStore = create<AppState>()((set, get) => ({
     set({
       selectedRoomId: room.id,
       selectedDeviceId: deviceId,
+      pickPoint: null,
       inspectorOpen: true,
       ...(hidden ? { filters: EMPTY_FILTERS } : {}),
       ...(options?.navigate ? { view: 'floorplan' as const } : {}),
@@ -148,9 +172,13 @@ export const useAppStore = create<AppState>()((set, get) => ({
   },
 
   showRoomOfSelection: () => set({ selectedDeviceId: null, inspectorOpen: true }),
-  closeInspector: () => set({ inspectorOpen: false, selectedDeviceId: null, selectedRoomId: null }),
+  closeInspector: () => set({ inspectorOpen: false, selectedDeviceId: null, selectedRoomId: null, pickPoint: null }),
   reopenInspector: () => {
     if (get().selectedRoomId) set({ inspectorOpen: true })
+  },
+  setNavigatorOpen: (navigatorOpen) => set({ navigatorOpen }),
+  setDeviceDetail: (deviceDetail) => {
+    if (get().deviceDetail !== deviceDetail) set({ deviceDetail })
   },
   setHover: (hover) => {
     const current = get().hover

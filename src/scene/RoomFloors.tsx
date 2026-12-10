@@ -1,5 +1,4 @@
 import { Line } from '@react-three/drei'
-import type { ThreeEvent } from '@react-three/fiber'
 import { memo, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import type { RoomShape } from '../data/layout/layouts'
@@ -16,7 +15,6 @@ export interface RoomInfo {
 }
 
 const FLOOR_Y = 0.012
-const CLICK_TOLERANCE_PX = 5
 
 interface RoomFloorProps {
   room: Room
@@ -26,14 +24,11 @@ interface RoomFloorProps {
   filtersActive: boolean
 }
 
+/** Visual only: picking is resolved by PickSurface from the ground point under the pointer. */
 const RoomFloor = memo(function RoomFloor({ room, shape, info, palette, filtersActive }: RoomFloorProps) {
   const hovered = useAppStore((s) => s.hover?.kind === 'room' && s.hover.id === room.id)
   const selected = useAppStore((s) => s.selectedRoomId === room.id)
   const colorMode = useAppStore((s) => s.colorMode)
-  const setHover = useAppStore((s) => s.setHover)
-  const selectRoom = useAppStore((s) => s.selectRoom)
-  const requestCamera = useAppStore((s) => s.requestCamera)
-
   const geometry = useMemo(() => {
     const g = new THREE.ShapeGeometry(toShape(shape.polygon))
     g.rotateX(-Math.PI / 2)
@@ -53,34 +48,12 @@ const RoomFloor = memo(function RoomFloor({ room, shape, info, palette, filtersA
   const dimmed = filtersActive && info.matching === 0 && !selected
   const color = selected ? palette.roomSelected : hovered ? palette.roomHover : dimmed ? palette.roomMuted : base
 
-  const onOver = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation()
-    setHover({ kind: 'room', id: room.id })
-  }
-  const onOut = () => {
-    if (useAppStore.getState().hover?.id === room.id) setHover(null)
-  }
-  const onClick = (e: ThreeEvent<MouseEvent>) => {
-    e.stopPropagation()
-    if (e.delta > CLICK_TOLERANCE_PX) return
-    selectRoom(room.id)
-  }
-  const onDoubleClick = (e: ThreeEvent<MouseEvent>) => {
-    e.stopPropagation()
-    selectRoom(room.id)
-    requestCamera({ kind: 'focus-room', roomId: room.id })
-  }
-
   return (
     <group>
       <mesh
         geometry={geometry}
         position-y={FLOOR_Y}
         receiveShadow
-        onPointerOver={onOver}
-        onPointerOut={onOut}
-        onClick={onClick}
-        onDoubleClick={onDoubleClick}
         name={`room:${room.id}`}
       >
         <meshStandardMaterial color={color} roughness={0.95} />

@@ -3,7 +3,7 @@
 .header {
   position: absolute;
   top: var(--space-4);
-  left: var(--space-4);
+  left: var(--stage-inset-left, var(--space-4));
   z-index: var(--z-canvas-overlay);
   display: flex;
   flex-direction: column;
@@ -45,13 +45,13 @@
 .controls {
   position: absolute;
   bottom: var(--space-4);
-  left: var(--space-4);
+  left: var(--stage-inset-left, var(--space-4));
   z-index: var(--z-canvas-overlay);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  max-width: calc(100% - 2 * var(--space-4));
+  max-width: calc(100% - var(--stage-inset-left, var(--space-4)) - var(--space-4));
   padding: var(--space-1-5);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -73,6 +73,35 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
+}
+
+.narrowOnly {
+  display: none;
+}
+
+.menuWrap {
+  position: relative;
+}
+
+.displayMenu {
+  bottom: calc(100% + var(--space-3));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-3);
+  transform-origin: bottom left;
+}
+
+.displayMenu .sep {
+  display: none;
+}
+
+.displayMenu .group {
+  justify-content: space-between;
+  width: 100%;
 }
 
 .sep {
@@ -190,6 +219,10 @@
   opacity: 1;
 }
 
+.hoverCard[data-away] {
+  visibility: hidden;
+}
+
 .cardEyebrow {
   display: flex;
   align-items: center;
@@ -217,30 +250,43 @@
   font-size: var(--text-xs);
 }
 
-/* --bp-md: hide secondary overlays on small stages */
-@media (max-width: 56rem) {
+/* Touch-only devices have no hover: never show the hover card there. */
+@media (hover: none) {
+  .hoverCard {
+    display: none;
+  }
+}
+
+/* Narrow stage: compact header, single-row toolbar with a Display menu, no legend. */
+@container stage (max-width: 48rem) {
+  .header {
+    top: var(--space-2);
+    left: var(--space-3);
+    gap: 0;
+  }
+
+  .title {
+    font-size: var(--text-xl);
+  }
+
+  .note,
   .legend {
     display: none;
   }
 
-  .note {
-    display: none;
-  }
-}
-
-@media (max-width: 40rem) {
-  .header {
-    top: var(--space-2);
-    left: var(--space-2);
-  }
-
   .controls {
-    bottom: var(--space-2);
+    bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
     left: var(--space-2);
+    flex-wrap: nowrap;
     max-width: calc(100% - 2 * var(--space-2));
   }
 
-  .groupLabel {
+  .inlineOnly {
     display: none;
   }
+
+  .narrowOnly {
+    display: block;
+  }
 }
+

@@ -1,4 +1,4 @@
-import { CameraControls } from '@react-three/drei'
+import { CameraControls, CameraControlsImpl } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -11,16 +11,19 @@ import { deviceWorldPosition } from './positions'
 const ISO = { azimuth: -0.32, polar: 0.82 }
 const TOP = { azimuth: 0, polar: 0 }
 
-/**
- * Width in px of the inspector panel when it overlays the canvas, from the
- * --inspector-width token (the panel becomes a bottom sheet on narrow canvases).
- */
-function inspectorOverlap(canvasWidth: number): number {
+/** Device picking switches on below this camera distance (with hysteresis). */
+const DETAIL_ENTER = 22
+const DETAIL_EXIT = 26
+
+function tokenPx(name: string): number {
   const root = getComputedStyle(document.documentElement)
   const rem = parseFloat(root.fontSize) || 16
-  const width = parseFloat(root.getPropertyValue('--inspector-width')) * rem
-  if (!width || canvasWidth < width * 1.8) return 0
-  return width
+  return (parseFloat(root.getPropertyValue(name)) || 0) * rem
+}
+
+/** Side panels overlay the canvas on wide stages; on narrow stages they become bottom sheets. */
+function isNarrow(canvasWidth: number): boolean {
+  return canvasWidth < tokenPx('--inspector-width') * 1.8
 }
 
 export function CameraRig({ layout }: { layout: FloorLayout }) {
@@ -28,6 +31,7 @@ export function CameraRig({ layout }: { layout: FloorLayout }) {
   const reduced = usePrefersReducedMotion()
   const request = useAppStore((s) => s.cameraRequest)
   const inspectorOpen = useAppStore((s) => s.inspectorOpen)
+  const navigatorOpen = useAppStore((s) => s.navigatorOpen)
   const size = useThree((s) => s.size)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
 
@@ -41,9 +45,17 @@ export function CameraRig({ layout }: { layout: FloorLayout }) {
   const updateFocalOffset = (distance: number, animate: boolean) => {
     const controls = ref.current
     if (!controls) return
-    const overlap = useAppStore.getState().inspectorOpen ? inspectorOverlap(size.width) : 0
-    const visibleWidth = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect
-    controls.setFocalOffset(((overlap / 2) / size.width) * visibleWidth, 0, 0, animate)
+    const { inspectorOpen, navigatorOpen } = useAppStore.getState()
+    const visibleHeight = 2 * distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    const visibleWidth = visibleHeight * camera.aspect
+    if (isNarrow(size.width)) {
+      // The bottom sheet covers roughly the lower 45 %: move the view down so the subject sits above it.
+      controls.setFocalOffset(0, inspectorOpen ? 0.22 * visibleHeight : 0, 0, animate)
+      return
+    }
+    const right = inspectorOpen ? tokenPx('--inspector-width') : 0
+    const left = navigatorOpen ? tokenPx('--navigator-width') : 0
+    controls.setFocalOffset(((right - left) / 2 / size.width) * visibleWidth, 0, 0, animate)
   }
 
   // A flat floorplan seen from above needs less than its bounding sphere on wide screens; portrait needs more.
@@ -57,7 +69,8 @@ export function CameraRig({ layout }: { layout: FloorLayout }) {
     const controls = ref.current
     if (!controls) return
     controls.setBoundary(building.box)
-    controls.rotateTo(ISO.azimuth, ISO.polar, false)
+    const preset = useAppStore.getState().cameraPreset === 'top' ? TOP : ISO
+    controls.rotateTo(preset.azimuth, preset.polar, false)
     controls.fitToSphere(buildingSphere(), false)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- frame once per layout
   }, [building])
@@ -67,11 +80,35 @@ export function CameraRig({ layout }: { layout: FloorLayout }) {
     if (controls) controls.smoothTime = reduced ? 0 : 0.35
   }, [reduced])
 
+  // Map-style gestures: one finger pans along the ground, two fingers pinch-zoom and rotate.
+  useEffect(() => {
+    const controls = ref.current
+    if (!controls) return
+    controls.touches.one = CameraControlsImpl.ACTION.TOUCH_TRUCK
+    controls.touches.two = CameraControlsImpl.ACTION.TOUCH_DOLLY_ROTATE
+    controls.touches.three = CameraControlsImpl.ACTION.TOUCH_TRUCK
+  }, [])
+
+  // Devices become pickable only when zoomed in enough to aim at them.
+  useEffect(() => {
+    const controls = ref.current
+    if (!controls) return
+    const setDetail = useAppStore.getState().setDeviceDetail
+    const onUpdate = () => {
+      const detail = useAppStore.getState().deviceDetail
+      if (!detail && controls.distance < DETAIL_ENTER) setDetail(true)
+      else if (detail && controls.distance > DETAIL_EXIT) setDetail(false)
+    }
+    onUpdate()
+    controls.addEventListener('update', onUpdate)
+    return () => controls.removeEventListener('update', onUpdate)
+  }, [])
+
   useEffect(() => {
     const controls = ref.current
     if (controls) updateFocalOffset(controls.distance, !reduced)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- react to panel / size changes only
-  }, [inspectorOpen, size.width])
+  }, [inspectorOpen, navigatorOpen, size.width])
 
   useEffect(() => {
     const controls = ref.current
@@ -108,6 +145,22 @@ export function CameraRig({ layout }: { layout: FloorLayout }) {
         const shape = getLayout(floor.layoutId).rooms[room.shapeId]
         const { minX, maxX, minZ, maxZ } = shape.bounds
         focus(new THREE.Vector3((minX + maxX) / 2, 0.6, (minZ + maxZ) / 2), Math.max(Math.hypot(maxX - minX, maxZ - minZ) / 2 + 1.6, 4.2))
+        break
+      }
+      case 'focus-zone': {
+        const floor = repository.floor(r.floorId)
+        if (!floor) break
+        const layout = getLayout(floor.layoutId)
+        const shapes = repository
+          .rooms(r.floorId)
+          .map((room) => layout.rooms[room.shapeId])
+          .filter((shape) => shape.unit === r.unit)
+        if (!shapes.length) break
+        const minX = Math.min(...shapes.map((sh) => sh.bounds.minX))
+        const maxX = Math.max(...shapes.map((sh) => sh.bounds.maxX))
+        const minZ = Math.min(...shapes.map((sh) => sh.bounds.minZ))
+        const maxZ = Math.max(...shapes.map((sh) => sh.bounds.maxZ))
+        focus(new THREE.Vector3((minX + maxX) / 2, 0.6, (minZ + maxZ) / 2), Math.hypot(maxX - minX, maxZ - minZ) / 2 + 1)
         break
       }
       case 'focus-device': {

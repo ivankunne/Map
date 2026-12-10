@@ -17,6 +17,11 @@ export function HoverCard() {
     const onMove = (e: PointerEvent) => {
       const el = ref.current
       if (!el) return
+      // Only describe hovers that come from the 3D view; lists and panels show their own context.
+      const target = e.target as Element | null
+      const inScene = !!target?.closest('canvas, [data-scene-overlay]')
+      if (inScene) delete el.dataset.away
+      else el.dataset.away = 'true'
       const pad = 14
       const rect = el.getBoundingClientRect()
       const x = Math.min(e.clientX + pad, window.innerWidth - rect.width - 8)

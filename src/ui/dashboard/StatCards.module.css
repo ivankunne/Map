@@ -136,7 +136,20 @@ button.card[aria-pressed='true'] {
   }
 
   .cards li {
-    flex: 0 0 9.5rem;
+    flex: 0 0 8rem;
     scroll-snap-align: start;
+  }
+
+  .card {
+    gap: 0;
+    padding: var(--space-2) var(--space-2-5);
+  }
+
+  .sub {
+    display: none;
+  }
+
+  .value {
+    font-size: var(--text-lg);
   }
 }

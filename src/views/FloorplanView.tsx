@@ -11,11 +11,13 @@ import { HoverCard } from './floorplan/HoverCard'
 import { Inspector } from './floorplan/Inspector'
 import { Legend } from './floorplan/Legend'
 import { RoomLabelLayer } from './floorplan/RoomLabelLayer'
+import { RoomNavigator } from './floorplan/RoomNavigator'
 import { ViewControls } from './floorplan/ViewControls'
 import styles from './FloorplanView.module.css'
 
 export default function FloorplanView() {
   const floorId = useAppStore((s) => s.floorId)
+  const navigatorOpen = useAppStore((s) => s.navigatorOpen)
   const { stats, detail } = useMemo(() => {
     const devices = repository.devicesOnFloor(floorId)
     return { stats: deviceStats(devices), detail: statsDetail(devices) }
@@ -27,12 +29,13 @@ export default function FloorplanView() {
         <StatCards stats={stats} detail={detail} />
         <FilterBar />
       </div>
-      <div className={styles.stage}>
+      <div className={styles.stage} data-nav={navigatorOpen || undefined}>
         <FloorplanCanvas />
         <RoomLabelLayer />
         <FloorHeader />
         <ViewControls />
         <Legend />
+        <RoomNavigator />
         <Inspector />
         <HoverCard />
       </div>

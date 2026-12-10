@@ -17,6 +17,7 @@
 
 .stage {
   position: relative;
+  container: stage / inline-size;
   min-height: 0;
   overflow: hidden;
   background: var(--scene-bg);
@@ -26,6 +27,13 @@
 .stage > div:first-child {
   position: absolute !important;
   inset: 0;
+}
+
+/* An open room list pushes the floating overlays to its right (wide stages only). */
+@container stage (min-width: 48.01rem) {
+  .stage[data-nav] > * {
+    --stage-inset-left: calc(var(--navigator-width) + 2 * var(--space-3));
+  }
 }
 
 /* --bp-sm */

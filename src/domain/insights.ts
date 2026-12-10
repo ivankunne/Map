@@ -1,6 +1,6 @@
 /** Pure derivations over the device data: statistics, health, filtering, search. */
-import { CATEGORY_GROUP } from './meta'
-import type { Device, DeviceCategory, DeviceStatus, RoomStatus } from './types'
+import { CATEGORY_GROUP, CATEGORY_LABEL } from './meta'
+import type { Device, DeviceCategory, DeviceStatus, Room, RoomStatus } from './types'
 
 export interface DeviceStats {
   total: number
@@ -85,7 +85,7 @@ export function matchesFilters(device: Device, f: DeviceFilters): boolean {
 /* Search                                                               */
 /* ------------------------------------------------------------------ */
 
-export type SearchField = 'name' | 'assetTag' | 'ipAddress' | 'assignedUser' | 'serialNumber' | 'macAddress' | 'model'
+export type SearchField = 'name' | 'assetTag' | 'ipAddress' | 'assignedUser' | 'serialNumber' | 'macAddress' | 'model' | 'category'
 
 export interface SearchHit {
   device: Device
@@ -101,6 +101,7 @@ const SEARCH_FIELDS: { field: SearchField; weight: number }[] = [
   { field: 'serialNumber', weight: 3 },
   { field: 'macAddress', weight: 2 },
   { field: 'model', weight: 1 },
+  { field: 'category', weight: 0 },
 ]
 
 export const SEARCH_FIELD_LABEL: Record<SearchField, string> = {
@@ -111,6 +112,7 @@ export const SEARCH_FIELD_LABEL: Record<SearchField, string> = {
   serialNumber: 'Serial',
   macAddress: 'MAC',
   model: 'Model',
+  category: 'Type',
 }
 
 /** Case-insensitive search; exact and prefix matches rank above substring matches. */
@@ -121,7 +123,7 @@ export function searchDevices(devices: Device[], query: string, limit = 12): Sea
   for (const device of devices) {
     let best: SearchHit | null = null
     for (const { field, weight } of SEARCH_FIELDS) {
-      const value = device[field]?.toLowerCase()
+      const value = (field === 'category' ? CATEGORY_LABEL[device.category] : device[field])?.toLowerCase()
       if (!value) continue
       const idx = value.indexOf(q)
       if (idx < 0) continue
@@ -132,4 +134,25 @@ export function searchDevices(devices: Device[], query: string, limit = 12): Sea
     if (best) hits.push(best)
   }
   return hits.sort((a, b) => b.score - a.score || a.device.name.localeCompare(b.device.name)).slice(0, limit)
+}
+
+/** Rooms by name, room number, location ID or type; prefix matches rank first. */
+export function searchRooms(rooms: Room[], query: string, typeLabel: (room: Room) => string, limit = 5): Room[] {
+  const q = query.trim().toLowerCase()
+  if (q.length < 2) return []
+  const scored: { room: Room; score: number }[] = []
+  for (const room of rooms) {
+    const fields = [room.name, room.number, room.locationCode, typeLabel(room)].map((v) => v.toLowerCase())
+    let score = 0
+    for (const value of fields) {
+      const idx = value.indexOf(q)
+      if (idx < 0) continue
+      score = Math.max(score, value === q ? 3 : idx === 0 || value[idx - 1] === ' ' ? 2 : 1)
+    }
+    if (score > 0) scored.push({ room, score: score * 10 + Math.min(room.deviceIds.length, 9) })
+  }
+  return scored
+    .sort((a, b) => b.score - a.score || a.room.number.localeCompare(b.room.number, undefined, { numeric: true }))
+    .slice(0, limit)
+    .map((s) => s.room)
 }

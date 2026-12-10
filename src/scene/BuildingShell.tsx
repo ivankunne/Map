@@ -1,5 +1,5 @@
 import { Grid } from '@react-three/drei'
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -11,8 +11,6 @@ import { toShape, WALL_HEIGHT } from './shapes'
 
 const SLAB_DEPTH = 0.28
 const SILL_HEIGHT = 0.85
-
-const stop = (e: ThreeEvent<PointerEvent | MouseEvent>) => e.stopPropagation()
 
 function useWallGeometry(layout: FloorLayout) {
   return useMemo(() => {
@@ -113,14 +111,10 @@ function Walls({ layout, palette }: { layout: FloorLayout; palette: ScenePalette
         geometry={geo.walls}
         castShadow
         receiveShadow
-        onPointerOver={stop}
-        onPointerMove={stop}
-        onClick={stop}
-        onDoubleClick={stop}
       >
         <meshStandardMaterial color={palette.wall} roughness={0.92} />
       </mesh>
-      <mesh ref={cap} geometry={geo.wallCaps} onPointerOver={stop} onClick={stop}>
+      <mesh ref={cap} geometry={geo.wallCaps}>
         <meshBasicMaterial color={palette.wallCap} />
       </mesh>
       <mesh ref={sill} geometry={geo.sill} receiveShadow>
