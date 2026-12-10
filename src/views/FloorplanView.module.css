@@ -1,0 +1,37 @@
+.view {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--scene-bg);
+  isolation: isolate;
+}
+
+.stage > div:first-child {
+  position: absolute !important;
+  inset: 0;
+}
+
+/* --bp-sm */
+@media (max-width: 40rem) {
+  .top {
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+}

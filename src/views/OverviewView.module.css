@@ -1,0 +1,131 @@
+.floors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.floorCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: left;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.floorCard:hover {
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.floorCard:hover .floorTop svg {
+  transform: translateX(2px);
+  color: var(--color-brand);
+}
+
+.floorTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.floorTop svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.floorName {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.floorNumbers {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.floorNumbers strong {
+  color: var(--color-text);
+}
+
+.floorFoot {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.list {
+  padding: var(--space-1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--color-surface-hover);
+}
+
+.rowIcon {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--color-text-subtle);
+}
+
+.rowMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.rowSide {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  text-align: right;
+}
+
+.rowSub {
+  overflow: hidden;
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.warranty {
+  font-weight: var(--weight-medium);
+}
+
+.warranty[data-state='expired'] {
+  color: var(--color-danger-text);
+}
+
+.warranty[data-state='expiring'] {
+  color: var(--color-warning-text);
+}

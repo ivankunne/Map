@@ -1,0 +1,309 @@
+/*
+ * Design tokens — single source of truth for every visual value.
+ *
+ * Art direction: "drafting-table precision". Cool paper neutrals, graphite
+ * type, one signal-blue accent, monospace for machine identifiers. Room tints
+ * in the 3D scene echo the colour coding of the original architectural sheet
+ * (beige rooms, lavender circulation, blue wet rooms, yellow technical rooms).
+ *
+ * Layers: primitives (raw values) → semantic roles (used by components).
+ * The 3D scene reads the --scene-* roles at runtime, so a brand or theme swap
+ * only ever touches this file.
+ */
+
+:root {
+  /* ---------- Primitives: neutrals ---------- */
+  --neutral-0: #ffffff;
+  --neutral-25: #fbfbfc;
+  --neutral-50: #f5f6f8;
+  --neutral-100: #eceef2;
+  --neutral-150: #e3e6eb;
+  --neutral-200: #d6dae1;
+  --neutral-300: #bcc2cb;
+  --neutral-400: #959ca8;
+  --neutral-500: #6b7380;
+  --neutral-600: #525a66;
+  --neutral-700: #3a414b;
+  --neutral-800: #262b32;
+  --neutral-850: #1d2127;
+  --neutral-900: #16191e;
+  --neutral-950: #0e1014;
+
+  /* ---------- Primitives: brand (signal blue) ---------- */
+  --blue-50: #eef2ff;
+  --blue-100: #dde5ff;
+  --blue-200: #bccbff;
+  --blue-300: #93aaff;
+  --blue-400: #6a86fb;
+  --blue-500: #4565ee;
+  --blue-600: #3350d6;
+  --blue-700: #2a40ad;
+  --blue-900: #18235c;
+
+  /* ---------- Primitives: states ---------- */
+  --green-100: #dcf3e4;
+  --green-500: #22a55b;
+  --green-700: #137a3f;
+  --amber-100: #fbefd2;
+  --amber-500: #e09a14;
+  --amber-700: #95600a;
+  --red-100: #fbe0e0;
+  --red-500: #e5484d;
+  --red-700: #b42328;
+  --grey-500: #8b939e;
+
+  /* ---------- Primitives: plan palette (from the source drawing) ---------- */
+  --plan-room: #ebe6d6;
+  --plan-meeting: #e2e5d5;
+  --plan-technical: #f1e4a6;
+  --plan-support: #dde2ea;
+  --plan-circulation: #e1ddf1;
+  --plan-sanitary: #d8e6f2;
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-stat: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+  --text-display: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.011em;
+  --tracking-caps: 0.06em;
+  --weight-regular: 420;
+  --weight-medium: 520;
+  --weight-semibold: 620;
+
+  /* ---------- Spacing (4px ramp, rem) ---------- */
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-section: clamp(1.5rem, 1rem + 2vw, 3rem);
+
+  /* ---------- Sizing & layout ---------- */
+  --size-icon-sm: 0.875rem;
+  --size-icon: 1rem;
+  --size-icon-lg: 1.25rem;
+  --size-control-sm: 1.75rem;
+  --size-control: 2.25rem;
+  --size-avatar: 1.875rem;
+  --size-dot: 0.5rem;
+  --header-height: 3.5rem;
+  --sidebar-width: 14.5rem;
+  --sidebar-width-collapsed: 4rem;
+  --inspector-width: 27rem;
+  --search-width: 26rem;
+  --menu-width: 17rem;
+  --container-max: 90rem;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+
+  /* Breakpoints (mirrored in media queries; custom properties can't be used there) */
+  --bp-sm: 40rem;
+  --bp-md: 56rem;
+  --bp-lg: 72rem;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 0.1875rem;
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 999px;
+
+  /* ---------- Motion ---------- */
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+
+  /* ---------- Z-index layers ---------- */
+  --z-canvas-overlay: 10;
+  --z-panel: 20;
+  --z-header: 30;
+  --z-dropdown: 40;
+  --z-tooltip: 50;
+
+  /* ================================================================= */
+  /* Semantic roles — light theme                                       */
+  /* ================================================================= */
+  color-scheme: light;
+
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-raised: var(--neutral-0);
+  --color-surface-sunken: var(--neutral-100);
+  --color-surface-hover: var(--neutral-100);
+  --color-surface-active: var(--neutral-150);
+  --color-overlay: rgb(255 255 255 / 0.86);
+  --color-scrim: rgb(14 16 20 / 0.32);
+
+  --color-text: var(--neutral-900);
+  --color-text-muted: var(--neutral-600);
+  --color-text-subtle: var(--neutral-500);
+  --color-text-inverse: var(--neutral-0);
+  --color-border: var(--neutral-150);
+  --color-border-strong: var(--neutral-200);
+  --color-divider: var(--neutral-100);
+
+  --color-brand: var(--blue-600);
+  --color-brand-hover: var(--blue-700);
+  --color-brand-soft: var(--blue-50);
+  --color-brand-soft-border: var(--blue-200);
+  --color-brand-text: var(--blue-700);
+  --color-focus: var(--blue-500);
+
+  --color-success: var(--green-500);
+  --color-success-soft: var(--green-100);
+  --color-success-text: var(--green-700);
+  --color-warning: var(--amber-500);
+  --color-warning-soft: var(--amber-100);
+  --color-warning-text: var(--amber-700);
+  --color-danger: var(--red-500);
+  --color-danger-soft: var(--red-100);
+  --color-danger-text: var(--red-700);
+  --color-neutral-status: var(--grey-500);
+  --color-neutral-soft: var(--neutral-100);
+  --color-neutral-text: var(--neutral-600);
+  --color-on-status: var(--neutral-0);
+
+  --shadow-xs: 0 1px 1px rgb(16 20 28 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(16 20 28 / 0.06), 0 1px 1px rgb(16 20 28 / 0.03);
+  --shadow-md: 0 4px 12px -2px rgb(16 20 28 / 0.08), 0 2px 4px -2px rgb(16 20 28 / 0.05);
+  --shadow-lg: 0 16px 40px -8px rgb(16 20 28 / 0.16), 0 4px 10px -4px rgb(16 20 28 / 0.08);
+
+  /* ---------- 3D scene roles (read by src/scene/useSceneTheme.ts) ---------- */
+  --scene-bg: #e9ecf0;
+  --scene-ground: #e1e5ea;
+  --scene-slab: #f4f4f2;
+  --scene-slab-edge: #c9cdd3;
+  --scene-wall: #fbfbfa;
+  --scene-wall-cap: #2b3038;
+  --scene-glass: #a9c4e4;
+  --scene-balcony: #dcdfe3;
+  --scene-room-work: var(--plan-room);
+  --scene-room-meeting: var(--plan-meeting);
+  --scene-room-technical: var(--plan-technical);
+  --scene-room-support: var(--plan-support);
+  --scene-room-circulation: var(--plan-circulation);
+  --scene-room-sanitary: var(--plan-sanitary);
+  --scene-room-hover: #dfe6fb;
+  --scene-room-selected: #c9d5fd;
+  --scene-room-muted: #e6e7e9;
+  --scene-status-online-tint: #d7eedf;
+  --scene-status-warning-tint: #f6e5bd;
+  --scene-status-offline-tint: #f5cfcf;
+  --scene-status-unknown-tint: #e4e6e9;
+  --scene-accent: var(--blue-500);
+  --scene-desk: #d9cdb8;
+  --scene-desk-leg: #9aa1ab;
+  --scene-chair: #4b525c;
+  --scene-chassis: #2d323a;
+  --scene-chassis-light: #d3d7dd;
+  --scene-screen: #1c2738;
+  --scene-rack: #22262c;
+  --scene-rack-glass: #6f7b8c;
+  --scene-table: #e7e1d4;
+  --scene-shelf: #b3bac4;
+  --scene-ap: #f4f5f7;
+  --scene-ghost: #b8bec7;
+}
+
+/* Dark theme — token swap only. Applied for an explicit choice or the OS preference. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--neutral-950);
+  --color-surface: var(--neutral-900);
+  --color-surface-raised: var(--neutral-850);
+  --color-surface-sunken: var(--neutral-950);
+  --color-surface-hover: var(--neutral-850);
+  --color-surface-active: var(--neutral-800);
+  --color-overlay: rgb(22 25 30 / 0.88);
+  --color-scrim: rgb(0 0 0 / 0.5);
+
+  --color-text: #eef0f3;
+  --color-text-muted: #a9b0bb;
+  --color-text-subtle: #8a929e;
+  --color-text-inverse: var(--neutral-950);
+  --color-border: #2a3038;
+  --color-border-strong: #353c46;
+  --color-divider: #22272e;
+
+  --color-brand: var(--blue-400);
+  --color-brand-hover: var(--blue-300);
+  --color-brand-soft: rgb(69 101 238 / 0.16);
+  --color-brand-soft-border: rgb(106 134 251 / 0.4);
+  --color-brand-text: var(--blue-300);
+  --color-focus: var(--blue-400);
+
+  --color-success-soft: rgb(34 165 91 / 0.16);
+  --color-success-text: #5fd08f;
+  --color-warning-soft: rgb(224 154 20 / 0.16);
+  --color-warning-text: #f1bd59;
+  --color-danger-soft: rgb(229 72 77 / 0.18);
+  --color-danger-text: #ff8a8d;
+  --color-neutral-soft: rgb(139 147 158 / 0.16);
+  --color-neutral-text: #a9b0bb;
+
+  --shadow-xs: 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 18px 44px -8px rgb(0 0 0 / 0.6);
+
+  --scene-bg: #111419;
+  --scene-ground: #15191f;
+  --scene-slab: #1d2229;
+  --scene-slab-edge: #2a3038;
+  --scene-wall: #3a414c;
+  --scene-wall-cap: #aab4c3;
+  --scene-glass: #4d6a8e;
+  --scene-balcony: #23282f;
+  --scene-room-work: #2e2c27;
+  --scene-room-meeting: #2a2d27;
+  --scene-room-technical: #3b3524;
+  --scene-room-support: #272c34;
+  --scene-room-circulation: #2b2938;
+  --scene-room-sanitary: #25303a;
+  --scene-room-hover: #2b3657;
+  --scene-room-selected: #32437a;
+  --scene-room-muted: #202328;
+  --scene-status-online-tint: #1f3a2a;
+  --scene-status-warning-tint: #44391c;
+  --scene-status-offline-tint: #4a2426;
+  --scene-status-unknown-tint: #2a2d32;
+  --scene-accent: var(--blue-400);
+  --scene-desk: #5a5247;
+  --scene-desk-leg: #6c737d;
+  --scene-chair: #22262c;
+  --scene-chassis: #14171b;
+  --scene-chassis-light: #7d8590;
+  --scene-screen: #0d1420;
+  --scene-rack: #0f1115;
+  --scene-rack-glass: #56637a;
+  --scene-table: #4a453c;
+  --scene-shelf: #59616c;
+  --scene-ap: #c9ced6;
+  --scene-ghost: #3a4049;
+}

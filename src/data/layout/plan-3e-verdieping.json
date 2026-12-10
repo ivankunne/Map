@@ -1,0 +1,83 @@
+{
+  "id": "plan-3e-verdieping",
+  "source": {
+    "file": "plans/plattegrond-3e-verdieping.jpg",
+    "sheet": "1.11",
+    "title": "Plattegrond 3e verdieping nieuw",
+    "author": "buro Ton Hol — ontwerpers & bouwadviseurs b.v.",
+    "imageSize": [2339, 1654]
+  },
+  "calibration": {
+    "note": "Plan pixels -> metres. Derived from the 6.250 mm unit module (326 px) on the dimension chain.",
+    "pxPerMeter": 52.3,
+    "originPx": [1296.5, 746.5]
+  },
+  "outline": [
+    [425, 150], [950, 150], [950, 447], [918, 475], [918, 690], [880, 730], [880, 838],
+    [985, 838], [1012, 818], [2168, 818], [2168, 1343], [425, 1343]
+  ],
+  "balconies": [
+    [[950, 150], [1013, 150], [1013, 418], [955, 452], [955, 611], [922, 690], [918, 690], [918, 475], [950, 447]],
+    [[985, 838], [1035, 757], [2185, 757], [2185, 818], [1012, 818]]
+  ],
+  "rooms": [
+    { "id": "u19-woonkamer", "unit": "19", "planLabel": "woonkamer", "planArea": 21.8, "polygon": [[425, 150], [653, 150], [688, 195], [688, 289], [610, 289], [610, 345], [567, 345], [567, 475], [425, 475]] },
+    { "id": "u19-badkamer", "unit": "19", "planLabel": "badkamer", "polygon": [[688, 150], [793, 150], [793, 289], [688, 289]] },
+    { "id": "u19-slaapkamer-a", "unit": "19", "planLabel": "slaapkamer", "planArea": 10.2, "polygon": [[793, 150], [950, 150], [950, 345], [793, 345]] },
+    { "id": "u19-gang", "unit": "19", "planLabel": "gang", "polygon": [[610, 289], [793, 289], [793, 345], [610, 345]] },
+    { "id": "u19-gvkr", "unit": "19", "planLabel": "GVKR", "polygon": [[567, 345], [667, 345], [667, 400], [742, 400], [742, 475], [567, 475]] },
+    { "id": "u19-gang-b", "unit": "19", "planLabel": "gang", "polygon": [[667, 345], [742, 345], [742, 400], [667, 400]] },
+    { "id": "u19-berging", "unit": "19", "planLabel": "berging", "polygon": [[742, 345], [793, 345], [793, 475], [742, 475]] },
+    { "id": "u19-slaapkamer-b", "unit": "19", "planLabel": "slaapkamer", "planArea": 6.5, "polygon": [[793, 345], [950, 345], [950, 447], [920, 475], [793, 475]] },
+
+    { "id": "u21-woonkamer", "unit": "21", "planLabel": "woonkamer/keuken", "planArea": 25.5, "polygon": [[425, 475], [567, 475], [567, 677], [630, 677], [630, 850], [657, 850], [657, 903], [425, 903]] },
+    { "id": "u21-gvkr", "unit": "21", "planLabel": "GVKR", "polygon": [[567, 475], [745, 475], [745, 545], [655, 545], [655, 607], [567, 607]] },
+    { "id": "u21-gang", "unit": "21", "planLabel": "gang", "polygon": [[655, 545], [745, 545], [745, 607], [655, 607]] },
+    { "id": "u21-slaapkamer-a", "unit": "21", "planLabel": "slaapkamer", "planArea": 7.4, "polygon": [[745, 475], [918, 475], [918, 607], [745, 607]] },
+    { "id": "u21-slaapkamer-b", "unit": "21", "planLabel": "slaapkamer", "planArea": 4.8, "polygon": [[567, 607], [793, 607], [793, 677], [567, 677]] },
+    { "id": "u21-slaapkamer-c", "unit": "21", "planLabel": "slaapkamer", "planArea": 4.2, "polygon": [[793, 607], [918, 607], [918, 690], [880, 730], [793, 730]] },
+    { "id": "u21-tr", "unit": "21", "planLabel": "TR", "polygon": [[683, 677], [737, 677], [737, 732], [683, 732]] },
+    { "id": "u21-wc", "unit": "21", "planLabel": "wc", "polygon": [[737, 677], [793, 677], [793, 732], [737, 732]] },
+    { "id": "u21-badkamer", "unit": "21", "planLabel": "badkamer", "polygon": [[630, 677], [683, 677], [683, 732], [743, 732], [743, 850], [630, 850]] },
+    { "id": "u21-slaapkamer-d", "unit": "21", "planLabel": "slaapkamer", "planArea": 5.3, "polygon": [[743, 732], [880, 732], [880, 845], [743, 845]] },
+
+    { "id": "u23-gvkr", "unit": "23", "planLabel": "GVKR", "polygon": [[657, 850], [800, 850], [800, 900], [720, 900], [720, 975], [800, 975], [800, 1027], [657, 1027]] },
+    { "id": "u23-gang-b", "unit": "23", "planLabel": "gang", "polygon": [[720, 900], [800, 900], [800, 975], [720, 975]] },
+    { "id": "u23-gang", "unit": "23", "planLabel": "gang", "polygon": [[590, 957], [657, 957], [657, 1027], [800, 1027], [800, 850], [858, 850], [858, 1080], [590, 1080]] },
+    { "id": "u23-badkamer", "unit": "23", "planLabel": "badkamer", "polygon": [[425, 903], [587, 903], [587, 1003], [425, 1003]] },
+    { "id": "u23-tr", "unit": "23", "planLabel": "TR", "polygon": [[590, 903], [657, 903], [657, 957], [590, 957]] },
+    { "id": "u23-woonkamer", "unit": "23", "planLabel": "woonkamer/keuken", "planArea": 25.1, "polygon": [[425, 1003], [587, 1003], [587, 1080], [660, 1080], [660, 1343], [425, 1343]] },
+    { "id": "u23-slaapkamer", "unit": "23", "planLabel": "slaapkamer", "planArea": 15.3, "polygon": [[660, 1080], [763, 1080], [763, 1130], [858, 1130], [858, 1343], [660, 1343]] },
+    { "id": "u23-wc", "unit": "23", "planLabel": "wc", "polygon": [[763, 1080], [840, 1080], [840, 1130], [763, 1130]] },
+
+    { "id": "u27-woonkamer", "unit": "27", "planLabel": "keuken + woonkamer", "planArea": 22.2, "polygon": [[858, 838], [985, 838], [1012, 818], [1185, 818], [1185, 1030], [858, 1030]] },
+    { "id": "u27-gvkr", "unit": "27", "planLabel": "GVKR", "polygon": [[858, 1030], [983, 1030], [983, 1193], [858, 1193]] },
+    { "id": "u27-gang", "unit": "27", "planLabel": "gang", "polygon": [[983, 1030], [1043, 1030], [1043, 1193], [983, 1193]] },
+    { "id": "u27-badkamer", "unit": "27", "planLabel": "badkamer + wc", "polygon": [[1043, 1030], [1185, 1030], [1185, 1137], [1043, 1137]] },
+    { "id": "u27-slaapkamer-a", "unit": "27", "planLabel": "slaapkamer", "planArea": 7.8, "polygon": [[858, 1193], [1000, 1193], [1000, 1343], [858, 1343]] },
+    { "id": "u27-slaapkamer-b", "unit": "27", "planLabel": "slaapkamer", "planArea": 10.1, "polygon": [[1043, 1137], [1185, 1137], [1185, 1343], [1000, 1343], [1000, 1193], [1043, 1193]] },
+
+    { "id": "u29-slaapkamer-a", "unit": "29", "planLabel": "slaapkamer", "planArea": 6.0, "polygon": [[1185, 818], [1317, 818], [1317, 970], [1185, 970]] },
+    { "id": "u29-slaapkamer-b", "unit": "29", "planLabel": "slaapkamer", "planArea": 9.3, "polygon": [[1317, 818], [1510, 818], [1510, 970], [1317, 970]] },
+    { "id": "u29-berging", "unit": "29", "planLabel": "berging", "polygon": [[1185, 970], [1257, 970], [1257, 1027], [1185, 1027]] },
+    { "id": "u29-gang", "unit": "29", "planLabel": "gang", "polygon": [[1257, 970], [1373, 970], [1373, 1200], [1317, 1200], [1317, 1027], [1257, 1027]] },
+    { "id": "u29-badkamer", "unit": "29", "planLabel": "badkamer", "polygon": [[1373, 970], [1510, 970], [1510, 1087], [1373, 1087]] },
+    { "id": "u29-gvkr", "unit": "29", "planLabel": "GVKR", "polygon": [[1185, 1027], [1317, 1027], [1317, 1200], [1185, 1200]] },
+    { "id": "u29-keuken", "unit": "29", "planLabel": "keuken", "planArea": 5.9, "polygon": [[1185, 1200], [1317, 1200], [1317, 1343], [1185, 1343]] },
+    { "id": "u29-woonkamer", "unit": "29", "planLabel": "woonkamer", "planArea": 14.4, "polygon": [[1373, 1087], [1510, 1087], [1510, 1343], [1317, 1343], [1317, 1200], [1373, 1200]] },
+
+    { "id": "u31-woonkamer", "unit": "31", "planLabel": "keuken + woonkamer", "planArea": 23.0, "polygon": [[1510, 818], [1842, 818], [1842, 1030], [1510, 1030]] },
+    { "id": "u31-gvkr", "unit": "31", "planLabel": "GVKR", "polygon": [[1510, 1030], [1643, 1030], [1643, 1193], [1510, 1193]] },
+    { "id": "u31-gang", "unit": "31", "planLabel": "gang", "polygon": [[1643, 1030], [1700, 1030], [1700, 1193], [1643, 1193]] },
+    { "id": "u31-badkamer", "unit": "31", "planLabel": "badkamer + wc", "polygon": [[1700, 1030], [1842, 1030], [1842, 1137], [1700, 1137]] },
+    { "id": "u31-slaapkamer-a", "unit": "31", "planLabel": "slaapkamer", "planArea": 7.4, "polygon": [[1510, 1193], [1655, 1193], [1655, 1343], [1510, 1343]] },
+    { "id": "u31-slaapkamer-b", "unit": "31", "planLabel": "slaapkamer", "planArea": 9.8, "polygon": [[1700, 1137], [1842, 1137], [1842, 1343], [1655, 1343], [1655, 1193], [1700, 1193]] },
+
+    { "id": "u33-slaapkamer", "unit": "33", "planLabel": "slaapkamer", "planArea": 8.6, "polygon": [[1842, 818], [1973, 818], [1973, 1030], [1842, 1030]] },
+    { "id": "u33-keuken", "unit": "33", "planLabel": "keuken", "planArea": 13.6, "polygon": [[1973, 818], [2168, 818], [2168, 1030], [1973, 1030]] },
+    { "id": "u33-gang", "unit": "33", "planLabel": "gang", "polygon": [[1973, 1030], [2033, 1030], [2033, 1127], [1973, 1127]] },
+    { "id": "u33-wc", "unit": "33", "planLabel": "wc", "polygon": [[2033, 1030], [2168, 1030], [2168, 1083], [2033, 1083]] },
+    { "id": "u33-gvkr", "unit": "33", "planLabel": "GVKR", "polygon": [[1842, 1030], [1973, 1030], [1973, 1193], [1842, 1193]] },
+    { "id": "u33-woonkamer", "unit": "33", "planLabel": "woonkamer", "planArea": 21.3, "polygon": [[1973, 1127], [2033, 1127], [2033, 1083], [2168, 1083], [2168, 1343], [1842, 1343], [1842, 1193], [1973, 1193]] }
+  ]
+}

@@ -1,0 +1,73 @@
+.root {
+  position: relative;
+}
+
+.avatarBtn {
+  display: grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-text);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+}
+
+.avatarBtn:hover .avatar,
+.avatarBtn[aria-expanded='true'] .avatar {
+  box-shadow: 0 0 0 2px var(--color-brand-soft-border);
+}
+
+.menu {
+  top: calc(100% + var(--space-1));
+  right: 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2);
+}
+
+.whoText {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--leading-snug);
+}
+
+.whoText strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.whoText span {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.themes {
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.themes :global(.segmented) {
+  display: flex;
+}
+
+.themes :global(.segmented) button {
+  flex: 1;
+}
